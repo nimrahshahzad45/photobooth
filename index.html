@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flash & Frame — Retro Photo Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Special+Elite&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="grain" aria-hidden="true"></div>
+  <div class="flash" id="flash" aria-hidden="true"></div>
+
+  <div class="wrap">
+
+    <!-- Header -->
+    <header>
+      <div class="logo">Flash<span>&</span>Frame</div>
+      <div class="tagline">Retro Photo Studio &middot; Est. 1962</div>
+      <div class="rule"></div>
+    </header>
+
+    <!-- Mode Picker -->
+    <section class="mode-picker" aria-label="Choose photo format">
+      <button class="mode-btn active" id="btn-polaroid" data-mode="polaroid" aria-pressed="true">
+        <span class="mode-icon" aria-hidden="true">🖼</span>
+        <span class="mode-label">Polaroid</span>
+        <span class="mode-desc">Single framed shot</span>
+      </button>
+      <button class="mode-btn" id="btn-strip" data-mode="strip" aria-pressed="false">
+        <span class="mode-icon" aria-hidden="true">🎞</span>
+        <span class="mode-label">Photo Strip</span>
+        <span class="mode-desc">3 shots in sequence</span>
+      </button>
+    </section>
+
+    <!-- Studio -->
+    <div class="studio">
+
+      <!-- Camera side -->
+      <div class="cam-box">
+        <div class="cam-label">Viewfinder</div>
+
+        <div class="cam-viewport">
+          <video id="cam" autoplay playsinline muted></video>
+          <div id="no-cam" class="no-cam" style="display:none">
+            <p>Camera access is needed<br>to use the photobooth</p>
+            <button class="start-cam-btn" id="enable-cam-btn">Enable Camera</button>
+          </div>
+          <div class="counter" id="counter-el" aria-live="assertive"></div>
+        </div>
+
+        <!-- Filters -->
+        <div class="filter-row" role="group" aria-label="Photo filters">
+          <button class="filter-pill active" data-filter="vintage">Vintage</button>
+          <button class="filter-pill" data-filter="bw">B&amp;W</button>
+          <button class="filter-pill" data-filter="warm">Warm</button>
+          <button class="filter-pill" data-filter="fade">Fade</button>
+          <button class="filter-pill" data-filter="none">Raw</button>
+        </div>
+
+        <!-- Shutter -->
+        <div class="shutter-row">
+          <button class="shutter-btn" id="shutter-btn" aria-label="Take photo">
+            <span aria-hidden="true">📷</span>
+          </button>
+        </div>
+
+        <div class="strip-count" id="strip-count" aria-live="polite">
+          Shots: <span id="shot-n">0</span>/3 &mdash; click shutter to add
+        </div>
+      </div>
+
+      <!-- Output side -->
+      <div class="output-box">
+        <div class="output-title" id="output-label">Polaroid Preview</div>
+        <div id="result-wrap" class="result-wrap">
+          <div class="empty-state">Awaiting your shot&hellip;</div>
+        </div>
+        <button class="dl-btn" id="dl-btn" style="display:none" aria-label="Download photo">
+          ↓ Save Photo
+        </button>
+      </div>
+
+    </div><!-- /studio -->
+
+    <footer>
+      <p>Flash &amp; Frame &copy; <span id="yr"></span> &mdash; Point, click, remember.</p>
+    </footer>
+
+  </div><!-- /wrap -->
+
+  <!-- Hidden working canvas -->
+  <canvas id="work-canvas" style="display:none" aria-hidden="true"></canvas>
+
+  <script src="app.js"></script>
+</body>
+</html>
